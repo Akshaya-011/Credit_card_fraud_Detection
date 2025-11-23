@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Fraud Check</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh; padding: 20px;
+        }
+        .container { max-width: 600px; margin: 0 auto; }
+        .header { text-align: center; color: white; margin-bottom: 30px; }
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        
+        .nav { text-align: center; margin-bottom: 30px; }
+        .nav-btn { 
+            display: inline-block; padding: 10px 20px; margin: 0 10px;
+            background: rgba(255,255,255,0.2); color: white; text-decoration: none;
+            border-radius: 20px; transition: all 0.3s ease;
+        }
+        .nav-btn:hover { background: white; color: #667eea; }
+        .nav-btn.active { background: white; color: #667eea; }
+        
+        .form-card {
+            background: white; border-radius: 15px; padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-group label { 
+            display: block; margin-bottom: 8px; color: #333; 
+            font-weight: 500; font-size: 1.1em;
+        }
+        .form-group input, .form-group select {
+            width: 100%; padding: 12px 15px; border: 2px solid #e1e5e9;
+            border-radius: 8px; font-size: 1em; background: white;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none; border-color: #667eea;
+        }
+        
+        .btn {
+            display: block; width: 100%; padding: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white; border: none; border-radius: 10px;
+            font-size: 1.1em; font-weight: bold; cursor: pointer;
+            transition: all 0.3s ease; margin-top: 20px;
+        }
+        .btn:hover { transform: scale(1.02); }
+        
+        .mode-switcher {
+            text-align: center; margin-bottom: 20px;
+        }
+        .mode-btn {
+            padding: 8px 20px; margin: 0 5px;
+            background: rgba(255,255,255,0.3); color: white;
+            border: none; border-radius: 15px; cursor: pointer;
+        }
+        .mode-btn.active {
+            background: white; color: #667eea;
+        }
+        
+        .error {
+            background: #fee; color: #c33; padding: 15px; border-radius: 8px;
+            margin-bottom: 20px; border-left: 4px solid #c33;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 Fraud Check</h1>
+            <p>Simple & Understandable Interface</p>
+        </div>
+        
+        <div class="nav">
+            <a href="/" class="nav-btn">🏠 Home</a>
+            <a href="/predict-simple" class="nav-btn active">🔍 Simple Check</a>
+            <a href="/predict-advanced" class="nav-btn">⚙️ Advanced Check</a>
+            <a href="/dashboard" class="nav-btn">📈 Dashboard</a>
+        </div>
+
+        <div class="mode-switcher">
+            <button class="mode-btn active" onclick="window.location.href='/predict-simple'">
+                🎯 Simple Mode
+            </button>
+            <button class="mode-btn" onclick="window.location.href='/predict-advanced'">
+                ⚙️ Technical Mode
+            </button>
+        </div>
+        
+        {% if error %}
+        <div class="error">
+            <strong>Error:</strong> {{ error }}
+        </div>
+        {% endif %}
+        
+        <div class="form-card">
+            <h2 style="text-align: center; margin-bottom: 30px; color: #333;">
+                Enter Transaction Details
+            </h2>
+            
+            <form method="POST" action="/predict-simple">
+                <div class="form-group">
+                    <label for="transaction_amount">💰 Transaction Amount ($):</label>
+                    <input type="number" step="0.01" min="0" id="transaction_amount" 
+                           name="transaction_amount" placeholder="Enter amount" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="time_of_day">⏰ Time of Day:</label>
+                    <select id="time_of_day" name="time_of_day" required>
+                        <option value="morning">🌅 Morning (6AM - 12PM)</option>
+                        <option value="afternoon" selected>☀️ Afternoon (12PM - 6PM)</option>
+                        <option value="evening">🌇 Evening (6PM - 12AM)</option>
+                        <option value="night">🌙 Night (12AM - 6AM)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="merchant_category">🏪 Merchant Type:</label>
+                    <select id="merchant_category" name="merchant_category" required>
+                        <option value="retail">🛒 Retail Store</option>
+                        <option value="online">🌐 Online Shopping</option>
+                        <option value="gas">⛽ Gas Station</option>
+                        <option value="restaurant">🍽️ Restaurant</option>
+                        <option value="travel">✈️ Travel</option>
+                        <option value="entertainment">🎬 Entertainment</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="location">📍 Transaction Location:</label>
+                    <select id="location" name="location" required>
+                        <option value="home_city">🏠 Home City</option>
+                        <option value="different_city">🏙️ Different City</option>
+                        <option value="different_country">🌍 Different Country</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customer_history">👤 Customer History:</label>
+                    <select id="customer_history" name="customer_history" required>
+                        <option value="new">🆕 New Customer</option>
+                        <option value="regular" selected>✅ Regular Customer</option>
+                        <option value="vip">⭐ VIP Customer</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn">🔍 Check for Fraud</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

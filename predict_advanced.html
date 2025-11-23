@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Fraud Prediction</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh; padding: 20px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .header { text-align: center; color: white; margin-bottom: 30px; }
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        
+        .nav { text-align: center; margin-bottom: 30px; }
+        .nav-btn { 
+            display: inline-block; padding: 10px 20px; margin: 0 10px;
+            background: rgba(255,255,255,0.2); color: white; text-decoration: none;
+            border-radius: 20px; transition: all 0.3s ease;
+        }
+        .nav-btn:hover { background: white; color: #667eea; }
+        .nav-btn.active { background: white; color: #667eea; }
+        
+        .mode-switcher {
+            text-align: center; margin-bottom: 20px;
+        }
+        .mode-btn {
+            padding: 8px 20px; margin: 0 5px;
+            background: rgba(255,255,255,0.3); color: white;
+            border: none; border-radius: 15px; cursor: pointer;
+        }
+        .mode-btn.active {
+            background: white; color: #667eea;
+        }
+        
+        .content {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 30px;
+        }
+        .form-section, .batch-section {
+            background: white; border-radius: 15px; padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        .section-title {
+            color: #333; margin-bottom: 20px; font-size: 1.5em;
+            border-bottom: 2px solid #667eea; padding-bottom: 10px;
+        }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; color: #333; font-weight: 500; }
+        .form-group input { 
+            width: 100%; padding: 10px 15px; border: 2px solid #e1e5e9;
+            border-radius: 8px; font-size: 1em;
+        }
+        .form-group input:focus { outline: none; border-color: #667eea; }
+        
+        .features-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px; margin-top: 10px;
+        }
+        .feature-input { text-align: center; }
+        .feature-input label { font-size: 0.8em; }
+        
+        .btn {
+            display: inline-block; padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white; text-decoration: none; border-radius: 25px;
+            font-weight: bold; transition: all 0.3s ease; border: none;
+            cursor: pointer; font-size: 1em; width: 100%; margin-top: 20px;
+        }
+        .btn:hover { transform: scale(1.02); }
+        
+        .file-upload {
+            border: 2px dashed #667eea; border-radius: 10px; padding: 40px 20px;
+            text-align: center; margin-bottom: 20px; cursor: pointer;
+        }
+        .file-upload:hover { background: #f8f9fa; }
+        
+        .error {
+            background: #fee; color: #c33; padding: 15px; border-radius: 8px;
+            margin-bottom: 20px; border-left: 4px solid #c33;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚙️ Advanced Fraud Detection</h1>
+            <p>For technical users - Input V1-V28 PCA components directly</p>
+        </div>
+        
+        <div class="nav">
+            <a href="/" class="nav-btn">🏠 Home</a>
+            <a href="/predict-simple" class="nav-btn">🔍 Simple Check</a>
+            <a href="/predict-advanced" class="nav-btn active">⚙️ Advanced Check</a>
+            <a href="/dashboard" class="nav-btn">📈 Dashboard</a>
+        </div>
+
+        <div class="mode-switcher">
+            <button class="mode-btn" onclick="window.location.href='/predict-simple'">
+                🎯 Simple Mode
+            </button>
+            <button class="mode-btn active" onclick="window.location.href='/predict-advanced'">
+                ⚙️ Technical Mode
+            </button>
+        </div>
+        
+        {% if error %}
+        <div class="error">
+            <strong>Error:</strong> {{ error }}
+        </div>
+        {% endif %}
+        
+        <div class="content">
+            <div class="form-section">
+                <h2 class="section-title">Single Transaction</h2>
+                <form method="POST" action="/predict-advanced">
+                    <div class="form-group">
+                        <label for="Time">Time (seconds):</label>
+                        <input type="number" step="any" id="Time" name="Time" value="0" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="Amount">Amount ($):</label>
+                        <input type="number" step="any" id="Amount" name="Amount" value="0" required>
+                    </div>
+                    
+                    <h3 style="margin: 20px 0 10px 0; color: #555;">PCA Components (V1-V28)</h3>
+                    <div class="features-grid">
+                        {% for i in range(1, 29) %}
+                        <div class="form-group feature-input">
+                            <label for="V{{ i }}">V{{ i }}</label>
+                            <input type="number" step="any" id="V{{ i }}" name="V{{ i }}" value="0">
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <button type="submit" class="btn">🔍 Analyze Transaction</button>
+                </form>
+            </div>
+            
+            <div class="batch-section">
+                <h2 class="section-title">Batch Analysis</h2>
+                <p style="margin-bottom: 20px; color: #666;">
+                    Upload a CSV file with Time, Amount, and V1-V28 columns for batch processing.
+                </p>
+                
+                <div class="file-upload" onclick="document.getElementById('fileInput').click()">
+                    <div>📁</div>
+                    <h3>Click to Upload CSV</h3>
+                    <p>or drag and drop</p>
+                    <input type="file" id="fileInput" accept=".csv" style="display: none;" onchange="uploadFile(this.files[0])">
+                </div>
+                
+                <div id="results" style="display: none; margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                    <h4>Results:</h4>
+                    <div id="resultsContent"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function uploadFile(file) {
+            if (!file) return;
+            
+            const formData = new FormData();
+            formData.append('file', file);
+            
+            fetch('/batch_predict', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                const resultsDiv = document.getElementById('results');
+                const contentDiv = document.getElementById('resultsContent');
+                
+                if (data.success) {
+                    contentDiv.innerHTML = `
+                        <p>✅ Processed ${data.total_transactions} transactions</p>
+                        <p>🚨 Found ${data.fraud_count} fraudulent (${data.fraud_percentage})</p>
+                        <p>📊 Fraud rate: ${data.fraud_percentage}</p>
+                    `;
+                } else {
+                    contentDiv.innerHTML = `<p style="color: #c33;">Error: ${data.error}</p>`;
+                }
+                
+                resultsDiv.style.display = 'block';
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        }
+    </script>
+</body>
+</html>

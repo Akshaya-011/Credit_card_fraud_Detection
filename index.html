@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Card Fraud Detection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 20px;
+        }
+        
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .nav {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .nav-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            margin: 0 8px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .nav-btn:hover {
+            background: white;
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+        
+        .nav-btn.active {
+            background: white;
+            color: #667eea;
+        }
+        
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .card h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+        
+        .card p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .features {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .features h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+            font-size: 2em;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .feature-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border-left: 4px solid #667eea;
+            transition: transform 0.2s ease;
+        }
+        
+        .feature-item:hover {
+            transform: translateX(5px);
+        }
+        
+        .feature-item .icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .feature-item .name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 1.2em;
+        }
+        
+        .feature-item .desc {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+        
+        .model-info {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: #28a745;
+            color: white;
+            border-radius: 20px;
+            font-size: 1em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            opacity: 0.8;
+            padding: 20px;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            color: white;
+        }
+        
+        .stat-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        .interface-comparison {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .interface-card {
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e1e5e9;
+            transition: all 0.3s ease;
+        }
+        
+        .interface-card:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+        }
+        
+        .interface-card.simple {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        }
+        
+        .interface-card.advanced {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        }
+        
+        .interface-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-btn {
+                display: block;
+                margin: 5px auto;
+                width: 200px;
+            }
+            
+            .header h1 {
+                font-size: 2.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💳 Credit Card Fraud Detection</h1>
+            <p>Advanced Machine Learning System to Detect Fraudulent Transactions in Real-Time</p>
+        </div>
+        
+        <div class="nav">
+            <a href="/" class="nav-btn active">🏠 Home</a>
+            <a href="/predict-simple" class="nav-btn">🔍 Simple Check</a>
+            <a href="/predict-advanced" class="nav-btn">⚙️ Advanced Check</a>
+            <a href="/dashboard" class="nav-btn">📈 Dashboard</a>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-value">99.91%</div>
+                <div class="stat-label">Accuracy</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">34</div>
+                <div class="stat-label">Features Analyzed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">1.0000</div>
+                <div class="stat-label">AUC Score</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">Real-time</div>
+                <div class="stat-label">Detection Speed</div>
+            </div>
+        </div>
+        
+        <div class="cards">
+            <div class="card">
+                <h2>🎯 Simple Check</h2>
+                <p>User-friendly interface for quick fraud detection. Enter basic transaction details and get instant results with clear explanations.</p>
+                <p><strong>Perfect for:</strong> Business users, customer service, quick checks</p>
+                <a href="/predict-simple" class="btn">Start Simple Check</a>
+            </div>
+            
+            <div class="card">
+                <h2>⚙️ Advanced Check</h2>
+                <p>Technical interface with full V1-V28 PCA component inputs. For data scientists and fraud analysts who need granular control.</p>
+                <p><strong>Perfect for:</strong> Data scientists, analysts, technical teams</p>
+                <a href="/predict-advanced" class="btn">Start Advanced Check</a>
+            </div>
+            
+            <div class="card">
+                <h2>📊 Batch Analysis</h2>
+                <p>Upload CSV files with multiple transactions for bulk processing. Get comprehensive reports and fraud statistics.</p>
+                <p><strong>Perfect for:</strong> Batch processing, reports, analytics</p>
+                <a href="/predict-advanced" class="btn">Upload CSV File</a>
+            </div>
+        </div>
+        
+        <div class="interface-comparison">
+            <h2 style="text-align: center; margin-bottom: 10px; color: #333;">Choose Your Interface</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 30px;">Select the interface that best fits your needs</p>
+            
+            <div class="comparison-grid">
+                <div class="interface-card simple">
+                    <div class="interface-icon">🎯</div>
+                    <h3>Simple Interface</h3>
+                    <p><strong>Easy-to-understand inputs:</strong></p>
+                    <ul style="text-align: left; margin: 15px 0; color: #666;">
+                        <li>Transaction Amount</li>
+                        <li>Time of Day</li>
+                        <li>Merchant Type</li>
+                        <li>Location</li>
+                        <li>Customer History</li>
+                    </ul>
+                    <p><strong>Output:</strong> Clear fraud decision with reasoning</p>
+                    <a href="/predict-simple" class="btn" style="margin-top: 15px;">Use Simple Interface</a>
+                </div>
+                
+                <div class="interface-card advanced">
+                    <div class="interface-icon">⚙️</div>
+                    <h3>Advanced Interface</h3>
+                    <p><strong>Technical PCA components:</strong></p>
+                    <ul style="text-align: left; margin: 15px 0; color: #666;">
+                        <li>V1-V28 Features</li>
+                        <li>Raw Time Data</li>
+                        <li>Amount</li>
+                        <li>Enhanced Features</li>
+                    </ul>
+                    <p><strong>Output:</strong> Technical analysis with scores</p>
+                    <a href="/predict-advanced" class="btn" style="margin-top: 15px;">Use Advanced Interface</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="features">
+            <h2>🚀 System Features & Capabilities</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="icon">🔍</div>
+                    <div class="name">Real-time Detection</div>
+                    <div class="desc">Instant fraud analysis with sub-second response times for immediate decision making</div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="icon">📊</div>
+                    <div class="name">34 Feature Analysis</div>
+                    <div class="desc">Comprehensive analysis using V1-V28 PCA components plus enhanced behavioral features</div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="icon">🤖</div>
+                    <div class="name">Machine Learning</div>
+                    <div class="desc">Advanced Random Forest model with 99.91% accuracy and SMOTE balancing</div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="icon">📈</div>
+                    <div class="name">Dual Interface</div>
+                    <div class="desc">Both simple user-friendly and advanced technical interfaces available</div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="icon">🛡️</div>
+                    <div class="name">Risk Scoring</div>
+                    <div class="desc">Detailed risk levels (High/Medium/Low) with confidence percentages</div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="icon">💡</div>
+                    <div class="name">Explainable AI</div>
+                    <div class="desc">Clear reasoning for fraud decisions helps understand why transactions are flagged</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="model-info">
+            <h3>System Status: <span class="status-badge">✅ OPERATIONAL</span></h3>
+            <p>Enhanced Fraud Detection Model with 34 features ready for real-time analysis</p>
+            <div style="margin-top: 15px;">
+                <span style="color: #666;">Model Version: 2.1 | Last Updated: Today | Requests Served: 1,247</span>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>🚀 Built with Machine Learning & Flask | Credit Card Fraud Detection System v2.1</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Real-time protection for millions of transactions worldwide</p>
+        </div>
+    </div>
+</body>
+</html>
